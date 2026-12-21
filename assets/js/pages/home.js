@@ -130,22 +130,32 @@
     rise($('#guide'), 900, 420, 6);
   })();
 
-  /* ---------- 두 갈래 관계망: GUTS(네이비) ↔ 공동 모임 ↔ Internship(흰색) ---------- */
-  const bn = [{ id: 'meet', label: 'GUTS Begins / Finale', r: 13, cls: 'sun', x: 300, y: 150, ax: 300, ay: 150, big: true, tip: '학기 초·말 공동 모임' }];
-  const bl = [];
-  for (let i = 0; i < 9; i++) { bn.push({ id: 'g' + i, r: 7, tip: 'GUTS · 대학원(현직 교사)', ax: 140, ay: 150 }); bn.push({ id: 'i' + i, r: 7, cls: 'alt', tip: 'GUTS Internship · 학부생', ax: 460, ay: 150 }); }
-  for (let i = 0; i < 9; i++) { bl.push(['g' + i, 'g' + ((i + 1) % 9)], ['i' + i, 'i' + ((i + 2) % 9)]); if (i % 3 === 0) bl.push(['g' + i, 'meet'], ['i' + i, 'meet']); if (i % 2) bl.push(['g' + i, 'g' + ((i + 4) % 9)], ['i' + i, 'i' + ((i + 4) % 9)]); }
-  Net.mount($('#net-branches'), { nodes: bn, links: bl }, { w: 600, h: 300, dist: 55, label: 'GUTS와 GUTS Internship 두 무리가 공동 모임으로 이어진 관계망', hint: '끌어 보거나 노드를 눌러 보세요' });
+  /* ---------- 두 갈래: GUTS(모노그램) ↔ 공동 모임 ↔ Internship(마스코트) — 아이콘 판 ---------- */
+  Glyph.board($('#net-branches'), {
+    w: 600, h: 300, label: 'GUTS와 GUTS Internship이 공동 모임과 세미나로 이어진 그림',
+    hint: '아이콘을 눌러 두 갈래가 어디서 만나는지 보세요.',
+    items: [
+      { id: 'guts', logo: 'monogram-ivory', tone: 'navy', size: 'lg', label: 'GUTS', sub: '대학원 · 현직 교사', tip: 'GUTS — 현직 교사 중심의 대학원 과정. 연구자 트랙과 교사교육자·데이터과학 트랙.', x: 150, y: 140 },
+      { id: 'intern', logo: 'mascot', size: 'lg', label: 'GUTS Internship', sub: '학부생', tip: 'GUTS Internship — 학부생 인턴. 사례연구, 대학원 수업 청강, Writing Day.', x: 450, y: 140 },
+      { id: 'meet', icon: 'calendar', tone: 'sun', label: 'GUTS Begins · Finale', sub: '학기 초·말 공동 모임', tip: '두 갈래가 함께 여는 학기 초 GUTS Begins와 학기 말 GUTS Finale.', x: 300, y: 140 },
+      { id: 'sem', icon: 'seminar', size: 'sm', label: 'Research Seminar', tip: '대학원생과 인턴이 함께 듣는 연구 세미나.', x: 300, y: 32 },
+      { id: 'g1', icon: 'chart', size: 'sm', label: '연구자 트랙', tip: '학위논문과 국제학술지 출판을 목표로 하는 트랙.', x: 45, y: 50 },
+      { id: 'g2', icon: 'teacher', size: 'sm', label: '교사교육자 트랙', tip: '교사연수·학교 컨설팅·모니터링 시스템 개발을 맡는 트랙.', x: 45, y: 245 },
+      { id: 'i1', icon: 'clipboard', size: 'sm', label: '사례연구', tip: '실제 학급의 또래관계를 측정하고 교사에게 리포트를 전하는 사례연구.', x: 555, y: 50 },
+      { id: 'i2', icon: 'pen', size: 'sm', label: 'Writing Day', tip: '함께 모여 글을 쓰는 날.', x: 555, y: 245 }
+    ],
+    links: [['guts', 'meet'], ['intern', 'meet'], ['sem', 'guts'], ['sem', 'intern'], ['guts', 'g1'], ['guts', 'g2'], ['intern', 'i1'], ['intern', 'i2']]
+  });
 
   /* ---------- 지식베이스 카드 + 미리보기 ---------- */
   const T = GUTS.talks, C = GUTS.cases;
   const KB = [
     { id: 'case', num: GUTS.caseStats.total, unit: '건', title: '사례연구 아카이브', desc: '학년·측정 문항·주제별로 찾아보는 학급 또래관계 사례', href: 'cases.html',
-      items: C.slice(0, 3).map(c => c.q + (c.ready ? '' : ' (정리 중)')) },
+      items: C.filter(c => c.ready !== false).slice(-3).reverse().map(c => `${c.level} · ${c.q}`) },
     { id: 'lec', num: T.total, unit: '편', title: '강연 라이브러리', desc: 'WABF 기조강연부터 SIENA 방법론 강의까지, 한국어 요약', href: 'kb.html#talks',
-      items: T.items.map(t => `${t.who} · ${t.title} (${t.event})`) },
-    { id: 'lit', num: '', unit: '편', title: '문헌 지도', desc: '또래 맥락·역동, 괴롭힘, 교사의 역할을 잇는 주제별 핵심 논문', href: 'kb.html#literature',
-      items: ['Cillessen & Rose (2005) Understanding popularity in the peer system', 'Salmivalli (2010) Bullying and the peer group: A review', 'Gest & Rodkin (2011) Teaching practices and elementary classroom peer ecologies'] }
+      items: T.items.slice(0, 3).map(t => `${t.sp} · ${t.t} (${t.ev} ${t.yr})`) },
+    { id: 'lit', num: GUTS.literature.reduce((n, a) => n + a.papers.length, 0), unit: '편', title: '문헌 지도', desc: '또래 맥락·역동, 괴롭힘, 교사의 역할을 잇는 주제별 핵심 논문', href: 'kb.html#literature',
+      items: GUTS.literature.slice(0, 3).map(a => `${a.ko} · ${a.papers[0].id} ${a.papers[0].t}`) }
   ];
   $('#kb-cards').innerHTML = KB.map(k => `
     <li><button type="button" class="kb-row press" data-kb="${k.id}" aria-expanded="false" aria-controls="kb-preview">
