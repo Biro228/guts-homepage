@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#1F2A44">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1F2A44">
+<title>GUTS 사례연구 아카이브</title>
+<meta name="claude:search" content="GUTS 또래관계 사례연구 아카이브. 학기·학교급·주제·방법·유형으로 걸러 보는 사례 카드와 가명 소시오그램 썸네일, 학기별 사례 수 막대, 사례 정리 순서, 사례연구 하는 법 안내가 있습니다.">
+<link rel="icon" href="assets/logos/GUTS-logo-monogram.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  .bars{display:grid;grid-template-columns:minmax(0,11em) minmax(4rem,1fr) max-content;gap:10px var(--p-space-3)}
+  .stat-bar{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:center;font-size:var(--s-text-sm)}
+  .stat-bar .track{height:14px;background:var(--s-line-inverse);border-radius:var(--p-radius-2);overflow:hidden}
+  .stat-bar .fill{height:100%;background:var(--s-text-inverse);border-radius:var(--p-radius-2);}
+  .stat-bar.pending .fill{background:transparent;border:1.5px dashed var(--s-text-inverse)}
+  .stat-bar b{text-align:right;white-space:nowrap;min-width:3em;font-variant-numeric:tabular-nums}
+  .case{display:flex;flex-direction:column;gap:var(--p-space-2)}
+  .case h3{font-size:var(--s-text-lg);line-height:1.45;margin:0}
+  .case .meta{font-size:var(--s-text-sm);color:var(--s-text-muted)}
+  .badge{display:inline-block;border:1px solid var(--s-line-strong);color:var(--s-text);font-size:var(--s-text-xs);font-weight:var(--p-weight-600);border-radius:var(--p-radius-2);padding:0 var(--p-space-2);margin-left:var(--p-space-2);vertical-align:1px}
+</style>
+</head>
+<body data-page="cases">
+<main>
+
+<section class="wrap page-hero">
+  <div class="split">
+    <div>
+      <h1>사례연구 아카이브 <span class="title-en" lang="en">Case Archive</span></h1>
+      <p class="lead">GUTS 멤버들이 실제 학급에서 또래관계를 측정하고, 시각화하고, 교사의 개입까지 고민한 기록입니다. 모든 사례는 학교와 학생을 알아볼 수 없도록 처리했습니다.</p>
+      <div class="btn-row" id="demo-ctl" style="gap:8px"></div>
+    </div>
+    <div class="net-box" id="net-case" style="--ratio:600/400"></div>
+  </div>
+</section>
+
+<!-- 현황 -->
+<section class="band navy tight">
+  <div class="wrap split" style="align-items:center">
+    <div>
+      <div class="big-num"><span data-count="21">21</span><small>건</small></div>
+      <p style="margin-top:8px">아카이브에 정리된 사례연구, <span id="asof"></span></p>
+      <p class="small muted">점선은 아카이브 밖에서 정리 중인 묶음입니다.</p>
+    </div>
+    <div class="bars" id="bars"></div>
+  </div>
+</section>
+
+<!-- 목록 -->
+<section class="band" id="list">
+  <div class="wrap">
+    <h2 class="sr">사례 목록</h2>
+    <div class="filters">
+      <label class="sr" for="q">사례 검색</label>
+      <input class="search" id="q" type="search" placeholder="연구 질문이나 태그로 찾기">
+      <div id="filter-rows"></div>
+    </div>
+    <p class="small" id="count" aria-live="polite"></p>
+    <div class="grid" style="--min:280px" id="case-grid"></div>
+  </div>
+</section>
+
+<!-- 7-3 상세 화면 순서 -->
+<section class="band alt">
+  <div class="wrap">
+    <h2>사례 하나는 이렇게 읽습니다</h2>
+    <ol class="steps" style="margin-top:20px">
+      <li>연구 질문</li><li>학급 맥락<small>익명</small></li><li>측정 설계<small>학생·교사 문항</small></li><li>시각화</li><li>핵심 발견 3줄</li>
+      <li>교사 개입·기대 효과<small>2026-1부터</small></li><li>교실 시사점</li><li>관련 문헌<small>문헌 지도 연결</small></li><li>같은 주제의 다른 사례</li>
+    </ol>
+  </div>
+</section>
+
+<!-- 7-6 사례연구 하는 법 -->
+<section class="band tight" id="howto">
+  <div class="wrap">
+    <h2>사례연구 하는 법</h2>
+    <div class="grid" style="--min:220px;margin-top:20px">
+      <a class="card" href="kb.html#methods" ><h3>How to do a Case Study</h3><span class="small">방법 가이드</span></a>
+      <a class="card" href="kb.html#qa" ><h3>또래관계의 측정 및 시각화</h3><span class="small">교수 Q&A</span></a>
+      <a class="card" href="kb.html#methods" ><h3>SchoolFriends Tutorial</h3><span class="small">방법 가이드</span></a>
+      <a class="card" href="kb.html#methods" ><h3>Case Study Guidebook</h3><span class="small">방법 가이드</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+<script src="data/site-config.js"></script>
+<script src="data/content.js"></script>
+<script src="assets/js/net.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/pages/cases.js"></script>
+</body>
+</html>
